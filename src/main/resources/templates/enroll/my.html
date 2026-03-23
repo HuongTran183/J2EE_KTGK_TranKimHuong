@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #fff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #dbe3ef;
+            --primary: #2563eb;
+            --shadow: 0 10px 28px rgba(15, 23, 42, .1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 160px);
+            color: var(--text);
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px 16px 30px;
+        }
+
+        h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 30px); }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .card a:hover { text-decoration: underline; }
+
+        .empty {
+            margin-top: 12px;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            background: #fafcff;
+        }
+
+        .table-wrap {
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border-bottom: 1px solid #eef2f7;
+            padding: 11px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>My Courses</h1>
+
+    <div class="card">
+        <p><a th:href="@{/home}">Ve Home</a></p>
+
+        <p class="empty" th:if="${#lists.isEmpty(enrollments)}">Ban chua dang ky hoc phan nao.</p>
+
+        <div class="table-wrap" th:if="${!#lists.isEmpty(enrollments)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Ten hoc phan</th>
+                    <th>So tin chi</th>
+                    <th>Giang vien</th>
+                    <th>Ngay dang ky</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="enrollment : ${enrollments}">
+                    <td th:text="${enrollment.course.name}">Course</td>
+                    <td th:text="${enrollment.course.credits}">3</td>
+                    <td th:text="${enrollment.course.lecturer}">Lecturer</td>
+                    <td th:text="${enrollment.enrollDate}">2026-03-23</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

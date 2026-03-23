@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Course Management</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card: #fff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #dbe3ef;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 160px);
+            color: var(--text);
+        }
+
+        .page {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 24px 16px 30px;
+        }
+
+        h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 30px); }
+
+        .toolbar {
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all .2s ease;
+        }
+
+        .btn:hover { background: #eff6ff; border-color: #bfdbfe; }
+
+        .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+        .btn-danger {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-danger:hover { background: var(--danger-dark); border-color: var(--danger-dark); }
+
+        .msg-success, .msg-error {
+            margin-bottom: 12px;
+            border: 1px solid;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .msg-success { background: #ecfdf5; border-color: #86efac; color: #166534; }
+        .msg-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+        .table-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 860px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #eef2f7;
+            padding: 12px 10px;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        td.muted { color: var(--muted); }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .actions form { margin: 0; }
+
+        img {
+            width: 130px;
+            height: 76px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .pagination {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pagination a,
+        .pagination span {
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            padding: 7px 11px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .pagination .active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        @media (max-width: 768px) {
+            .toolbar .btn { width: 100%; text-align: center; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .actions .btn, .actions .btn-danger { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>Quan ly hoc phan</h1>
+
+    <div class="toolbar">
+        <a class="btn btn-primary" th:href="@{/admin/courses/new}">Them hoc phan</a>
+        <a class="btn" th:href="@{/home}">Ve Home</a>
+    </div>
+
+    <p class="msg-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="msg-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <div class="table-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ten hoc phan</th>
+                    <th>Hinh anh</th>
+                    <th>Tin chi</th>
+                    <th>Giang vien</th>
+                    <th>Danh muc</th>
+                    <th>Hanh dong</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${coursePage.content.isEmpty()}">
+                    <td colspan="7" class="muted">Khong co hoc phan nao.</td>
+                </tr>
+                <tr th:each="course : ${coursePage.content}">
+                    <td th:text="${course.id}">1</td>
+                    <td th:text="${course.name}">Course</td>
+                    <td><img th:src="${course.image}" alt="Course image"></td>
+                    <td th:text="${course.credits}">3</td>
+                    <td th:text="${course.lecturer}">Lecturer</td>
+                    <td th:text="${course.category != null ? course.category.name : '-'}">Category</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn" th:href="@{/admin/courses/{id}/edit(id=${course.id})}">Sua</a>
+                            <form th:action="@{/admin/courses/{id}/delete(id=${course.id})}" method="post">
+                                <button class="btn btn-danger" type="submit" onclick="return confirm('Ban chac chan muon xoa hoc phan nay?')">Xoa</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="pagination" th:if="${coursePage.totalPages > 1}">
+        <a th:if="${!coursePage.first}" th:href="@{/admin/courses(page=${currentPage - 1})}">Prev</a>
+        <th:block th:each="i : ${#numbers.sequence(0, coursePage.totalPages - 1)}">
+            <a th:if="${i != currentPage}" th:href="@{/admin/courses(page=${i})}" th:text="${i + 1}">1</a>
+            <span th:if="${i == currentPage}" class="active" th:text="${i + 1}">1</span>
+        </th:block>
+        <a th:if="${!coursePage.last}" th:href="@{/admin/courses(page=${currentPage + 1})}">Next</a>
+    </div>
+</div>
+</body>
+</html>
+
